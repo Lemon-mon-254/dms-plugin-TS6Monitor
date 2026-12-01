@@ -1,8 +1,9 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
-DankOSD {
+DOSD {
     id: root
     property var service: null
     property real _vol: -1
@@ -27,7 +28,7 @@ DankOSD {
             anchors.centerIn: parent
             spacing: Theme.spacingS + Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 width: Theme.iconSize
                 height: Theme.iconSize
                 name: root._vol <= 0 ? "headset_off" : "headset_mic"

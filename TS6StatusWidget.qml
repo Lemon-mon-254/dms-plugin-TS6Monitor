@@ -7,6 +7,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "./components"
 
 PluginComponent {
@@ -232,7 +233,7 @@ PluginComponent {
             elide: Text.ElideRight
             maximumLineCount: 1
         }
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: btnRoot.icon
             size: Theme.iconSizeSmall - 1
@@ -285,7 +286,7 @@ PluginComponent {
                         readonly property bool talking: modelData.talkStatus === 1 || modelData.talkStatus === 3 || modelData.properties.flagTalking === true
                         readonly property bool isSelf: modelData.id === root.ts6Service.activeSelfId()
                         readonly property bool away: !!modelData.properties.away
-                        DankCircularImage {
+                        DCircularImage {
                             anchors.fill: parent
                             color: "transparent"
                             imageSource: root.showAvatars ? root.ts6Service.cachedAvatar(modelData) : ""
@@ -319,7 +320,7 @@ PluginComponent {
                                 radius: width / 2
                                 color: Theme.surfaceContainer
                             }
-                            DankIcon {
+                            DIcon {
                                 anchors.fill: parent
                                 name: modelData.properties.outputMuted ? "volume_off" : "mic_off"
                                 size: Theme.iconSizeSmall - 4
@@ -395,7 +396,7 @@ PluginComponent {
                         readonly property bool talking: modelData.talkStatus === 1 || modelData.talkStatus === 3 || modelData.properties.flagTalking === true
                         readonly property bool isSelf: modelData.id === root.ts6Service.activeSelfId()
                         readonly property bool away: !!modelData.properties.away
-                        DankCircularImage {
+                        DCircularImage {
                             anchors.fill: parent
                             color: "transparent"
                             imageSource: root.showAvatars ? root.ts6Service.cachedAvatar(modelData) : ""
@@ -429,7 +430,7 @@ PluginComponent {
                                 radius: width / 2
                                 color: Theme.surfaceContainer
                             }
-                            DankIcon {
+                            DIcon {
                                 anchors.fill: parent
                                 name: modelData.properties.outputMuted ? "volume_off" : "mic_off"
                                 size: Theme.iconSizeSmall - 4
@@ -461,7 +462,7 @@ PluginComponent {
                 color: hoverArea.containsMouse ? Theme.surfaceContainerHigh : Theme.withAlpha(Theme.surfaceContainerHigh, 0)
                 ToolTip.visible: hoverArea.containsMouse
                 ToolTip.text: root.tr("Refresh avatar & nickname cache")
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     name: "refresh"
                     size: Theme.iconSize - 4
@@ -539,7 +540,7 @@ PluginComponent {
                 clip: false
                 visible: root.ts6Service.connected
 
-                DankListView {
+                DListView {
                     id: channelList
                     anchors.fill: parent
                     spacing: Theme.spacingXS
@@ -577,7 +578,7 @@ PluginComponent {
                                 width: 34
                                 height: 34
                                 anchors.verticalCenter: parent.verticalCenter
-                                DankCircularImage {
+                                DCircularImage {
                                     anchors.fill: parent
                                     imageSource: root.showAvatars ? (root.ts6Service.cachedAvatar(modelData) || root.ts6Service.avatarUrl(modelData) || "") : ""
                                     fallbackIcon: "person"
@@ -603,7 +604,7 @@ PluginComponent {
                                         radius: width / 2
                                         color: Theme.surfaceContainer
                                     }
-                                    DankIcon {
+                                    DIcon {
                                         anchors.fill: parent
                                         name: modelData.properties.outputMuted ? "volume_off" : "mic_off"
                                         size: Theme.iconSizeSmall - 2
@@ -649,7 +650,7 @@ PluginComponent {
                                 color: pillToggleArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                                 readonly property bool shown: !root.isPillHidden(modelData)
 
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: pillToggle.shown ? "visibility" : "visibility_off"
                                     size: Theme.iconSizeSmall
@@ -768,7 +769,7 @@ PluginComponent {
                 Column {
                     anchors.centerIn: parent
                     spacing: Theme.spacingS
-                    DankIcon { name: "group_off"; size: Theme.iconSizeLarge + Theme.spacingXS; color: Theme.surfaceVariantText; anchors.horizontalCenter: parent.horizontalCenter }
+                    DIcon { name: "group_off"; size: Theme.iconSizeLarge + Theme.spacingXS; color: Theme.surfaceVariantText; anchors.horizontalCenter: parent.horizontalCenter }
                     StyledText { text: root.tr("Not connected"); color: Theme.surfaceVariantText; anchors.horizontalCenter: parent.horizontalCenter }
                 }
             }
