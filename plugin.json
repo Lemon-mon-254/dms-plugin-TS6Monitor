@@ -10,7 +10,7 @@
     "capabilities": ["dankbar-widget", "teamspeak", "voice"],
     "component": "./TS6StatusWidget.qml",
     "settings": "./TS6StatusSettings.qml",
-    "requires_dms": ">=1.4.0",
+    "requires_dms": ">=2.0.0",
     "dependencies": ["curl"],
     "permissions": [
         "settings_read",
